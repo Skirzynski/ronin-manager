@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>RONIN MANAGER</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#0d0d0d;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    color:#b30000;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#1a1a1a;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    border-radius:6px;
+    border:none;
+}
+
+button{
+    padding:10px 12px;
+    margin-left:5px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#22c55e;
+    color:white;
+}
+
+.del{
+    background:#ef4444;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🥋 RONIN MANAGER</h1>
+
+<input id="name" placeholder="Imię i nazwisko">
+<button onclick="add()">Dodaj</button>
+
+<div id="list"></div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("ronin")) || [];
+
+function save(){
+    localStorage.setItem("ronin", JSON.stringify(data));
+}
+
+function render(){
+    let list = document.getElementById("list");
+    list.innerHTML="";
+
+    data.forEach((m,i)=>{
+        list.innerHTML += `
+        <div class="card">
+            <div>${m.name}</div>
+            <button class="del" onclick="remove(${i})">Usuń</button>
+        </div>`;
+    });
+}
+
+function add(){
+    let n = document.getElementById("name").value;
+    if(!n) return;
+
+    data.push({name:n});
+    document.getElementById("name").value="";
+    save();
+    render();
+}
+
+function remove(i){
+    data.splice(i,1);
+    save();
+    render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
